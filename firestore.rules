@@ -1,0 +1,34 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function validPlace(data) {
+      return data.name is string && data.name.size() > 0 && data.name.size() <= 160
+        && data.address is string && data.address.size() > 0 && data.address.size() <= 500
+        && data.category in ['Restaurante', 'Bar', 'Cafeteria', 'Shopping', 'Loja', 'Supermercado', 'Hospital', 'Clínica', 'Farmácia', 'Escola', 'Faculdade', 'Hotel', 'Praça', 'Cinema', 'Academia', 'Órgão Público', 'Outro']
+        && data.location is latlng
+        && data.declaredFeatures is list && data.declaredFeatures.size() <= 7
+        && data.declaredFeatures.hasOnly(['Rampa de acesso', 'Banheiro adaptado', 'Cardápio em Braille', 'Piso tátil', 'Atendimento em Libras', 'Mesa acessível', 'Estacionamento reservado'])
+        && data.declarationAccepted == true
+        && data.updatedAt == request.time
+        && (!('osmType' in data) || (data.osmType in ['node', 'way', 'relation']))
+        && (!('osmId' in data) || (data.osmId is string && data.osmId.matches('^[0-9]+$')));
+    }
+    match /places/{placeId} {
+      allow read: if true;
+      allow create: if signedIn()
+        && request.resource.data.keys().hasOnly(['name', 'address', 'category', 'location', 'declaredFeatures', 'declarationAccepted', 'createdBy', 'createdAt', 'updatedAt', 'osmType', 'osmId'])
+        && request.resource.data.createdBy == request.auth.uid
+        && request.resource.data.createdAt == request.time
+        && validPlace(request.resource.data);
+      allow update: if signedIn()
+        && resource.data.createdBy == request.auth.uid
+        && request.resource.data.createdBy == resource.data.createdBy
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name', 'address', 'category', 'location', 'declaredFeatures', 'declarationAccepted', 'updatedAt', 'osmType', 'osmId'])
+        && validPlace(request.resource.data);
+      allow delete: if false;
+    }
+    // Avaliações, favoritos e outras coleções não integram esta versão.
+    match /{document=**} { allow read, write: if false; }
+  }
+}
