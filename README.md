@@ -1,85 +1,112 @@
 # GoAll
 
-Protótipo acadêmico de TCC para consulta pública de recursos de acessibilidade de estabelecimentos. Os responsáveis cadastram e mantêm as informações dos próprios locais; visitantes consultam sem conta.
+Aplicação web para consulta de informações sobre os recursos de acessibilidade disponíveis em estabelecimentos.
 
-## Fluxos
+O GoAll busca apoiar pessoas com deficiência no planejamento de visitas e deslocamentos, permitindo conhecer previamente os recursos informados pelos responsáveis dos locais.
 
-- `/`: busca por nome, endereço ou categoria, sete filtros, mapa e lista com os mesmos resultados.
-- `/local/:id`: página pública com recursos informados, origem autodeclarada e data da última atualização.
-- `/login`: login, criação de conta do responsável e recuperação de senha.
-- `/meus-estabelecimentos`: registros vinculados ao usuário autenticado.
-- `/novo`: cadastro com confirmação de responsabilidade.
-- `/estabelecimentos/:id/editar`: edição pelo responsável vinculado ao registro.
+## Proposta
 
-Os recursos são rampa de acesso, banheiro adaptado, cardápio em Braille, piso tátil, atendimento em Libras, mesa acessível e estacionamento reservado. Itens não selecionados são exibidos como **não informados**, pois ausência na declaração não comprova inexistência.
+A plataforma reúne informações de acessibilidade em uma consulta pública, com busca, filtros, lista de estabelecimentos e mapa interativo.
 
-Avaliações por estrelas, comentários, favoritos, certificação técnica, vistorias e geração de rotas não integram esta versão. A interface inclui rótulos associados, navegação por teclado, foco visível, link para pular ao conteúdo e alternativa em lista ao mapa. Essas medidas ainda precisam ser avaliadas com pessoas com deficiência; não representam certificação de conformidade WCAG.
+Os responsáveis pelos estabelecimentos utilizam uma área autenticada para cadastrar e atualizar os próprios registros. Os visitantes podem consultar as informações sem criar uma conta.
 
-## Executar
+## Funcionalidades
 
-Requisitos: Node.js 22.18 ou superior (Node 24 recomendado para reproduzir os testes) e npm. Os testes do emulador também exigem Java 21 ou superior.
+### Consulta pública
 
-```bash
-npm ci
-npm run dev
-```
+- Busca por nome, endereço ou categoria.
+- Filtros por recursos de acessibilidade.
+- Visualização dos estabelecimentos em lista e mapa.
+- Pontos numerados relacionados aos cartões dos estabelecimentos.
+- Seleção de um estabelecimento para destacá-lo no mapa.
+- Página de detalhes com os recursos informados e a data da última atualização.
+- Alternância entre lista e mapa no celular.
 
-O projeto utiliza React, TypeScript, Vite, Firebase Authentication/Firestore, Leaflet e OpenStreetMap. A configuração Firebase em `src/config/firebaseConfig.ts` identifica o projeto existente. Não execute cadastros de teste contra o banco real.
+### Área do responsável
 
-## Ambiente local isolado
+- Cadastro de conta, autenticação e recuperação de senha.
+- Painel “Meus estabelecimentos”.
+- Cadastro e edição dos estabelecimentos vinculados à conta.
+- Localização do endereço e prévia do ponto no mapa.
+- Seleção dos recursos de acessibilidade disponíveis.
+- Confirmação de responsabilidade pelas informações.
+- Resumo dos cadastros e das declarações registradas.
 
-Em um terminal:
+## Recursos de acessibilidade
 
-```bash
-npx firebase emulators:start --project demo-goall --only auth,firestore
-```
+A plataforma contempla sete recursos:
 
-Em outro, ative o modo de emuladores antes de iniciar o Vite:
+- Rampa de acesso.
+- Banheiro adaptado.
+- Cardápio em Braille.
+- Piso tátil.
+- Atendimento em Língua Brasileira de Sinais — Libras.
+- Mesa acessível.
+- Estacionamento reservado.
 
-```bash
-# Linux/macOS
-VITE_USE_EMULATORS=true npm run dev
-```
+Os recursos não selecionados são apresentados como **“Não informado”**. A ausência de uma informação não comprova que o recurso não exista no estabelecimento.
 
-```powershell
-# Windows PowerShell
-$env:VITE_USE_EMULATORS="true"
-npm run dev
-```
+## Tecnologias
 
-Neste modo, a aplicação usa o projeto fictício `demo-goall` e conecta aos emuladores em `127.0.0.1:9099` (Auth) e `127.0.0.1:8080` (Firestore). As contas e os registros são locais e descartáveis. Para voltar ao projeto real, remova a variável e reinicie o Vite.
+| Tecnologia | Utilização |
+| --- | --- |
+| React | Construção da interface |
+| TypeScript | Tipagem do código |
+| Vite | Ferramentas de desenvolvimento e compilação |
+| Tailwind CSS e CSS | Estilização e adaptação das telas |
+| React Router | Navegação entre páginas |
+| Firebase Authentication | Autenticação dos responsáveis |
+| Cloud Firestore | Armazenamento dos registros |
+| Leaflet e React Leaflet | Exibição dos mapas |
+| OpenStreetMap | Base cartográfica |
+| Nominatim | Busca de endereços e coordenadas |
 
-A busca híbrida consulta o Nominatim apenas ao enviar a busca. Os resultados externos ficam separados, sem presumir recursos de acessibilidade. Somente o responsável deve iniciar o cadastro desses locais. A consulta de endereço no formulário requer uma ação explícita. Para disponibilização ampla, revisar as condições de uso e os limites do provedor cartográfico.
+## Interface e acessibilidade digital
 
-## Verificações
+A interface utiliza tons de azul e verde, cartões com informações estruturadas e organização adaptada a computadores e celulares.
 
-```bash
-npm run build
-npm run lint
-npm test
-npm run test:rules
-```
+Entre os recursos implementados estão:
 
-`npm test` verifica busca combinada com filtros, compatibilidade dos recursos antigos e coordenadas. `npm run test:rules` inicia o emulador e verifica consulta pública, cadastro autenticado, autoria imutável, edição restrita ao responsável, confirmação de responsabilidade, campos válidos, atualização de registros antigos e bloqueio das coleções fora do escopo. Feche outro emulador que já use a porta 8080 antes de executar esse comando.
+- Rótulos associados aos campos dos formulários.
+- Foco visível para navegação por teclado.
+- Link para pular ao conteúdo principal.
+- Mensagens de carregamento, sucesso e erro.
+- Alternativa em lista à consulta pelo mapa.
+- Identificação textual dos recursos, sem depender apenas de cores.
 
-## Regras do Firestore e implantação
+Essas medidas não substituem a avaliação da acessibilidade e da usabilidade com pessoas com deficiência.
 
-As regras estão em `firestore.rules`, referenciadas por `firebase.json`. Elas permitem leitura pública dos estabelecimentos; criação pelo próprio usuário; edição apenas pelo responsável indicado em `createdBy`; e preservam autoria e data de criação. A exclusão não faz parte do fluxo. As demais coleções, incluindo `reviews` e `users`, ficam bloqueadas nesta versão.
+## Origem e responsabilidade pelos dados
 
-**Os arquivos locais não alteram as regras publicadas no Firebase.** Após conferir o projeto selecionado e coordenar a atualização com a nova interface, o responsável pelo projeto pode publicá-las:
+As informações são **autodeclaradas pelos responsáveis dos estabelecimentos**.
 
-```bash
-npx firebase deploy --only firestore:rules --project goall-30777
-```
+O GoAll não realiza certificação técnica de acessibilidade nem vistoria presencial. O cadastro de recursos não comprova a acessibilidade integral do espaço.
 
-A publicação dessas regras deve acompanhar a atualização da aplicação: versões antigas ainda tentam gravar avaliações e favoritos, que serão recusados. O código não comprova que uma conta é representante legal de um estabelecimento; o vínculo é autodeclarado, como definido para o protótipo.
+Cada responsável deve revisar e atualizar os dados sempre que as condições do estabelecimento mudarem.
 
-## Dados e compatibilidade
+A vinculação de uma conta a um estabelecimento é declarada pelo usuário e não representa comprovação de sua representação legal.
 
-Novos registros utilizam `declaredFeatures`, `declarationAccepted`, `createdBy`, `createdAt` e `updatedAt`, além de nome, endereço, categoria, coordenadas e identificação OSM opcional. O identificador OSM evita sobrescrever registros existentes durante o cadastro, por meio de transação. O cadastro manual também procura coincidência de nome e coordenadas, mas não oferece garantia global de unicidade em solicitações simultâneas.
+## Controle de acesso
 
-O leitor aceita `verifiedFeatures` dos registros anteriores e normaliza `Libras` e `Estacionamento` para os nomes atuais. Dados antigos **não são certificados retroativamente**: a página informa quando a responsabilidade ainda não foi confirmada e quando não existe data de atualização. Ao editar, o responsável precisa confirmar a declaração novamente.
+O projeto inclui regras do Firestore destinadas a permitir:
 
-`createdBy` identifica quem fez o cadastro anterior. Esse vínculo não prova responsabilidade pelo local: antes de disponibilizar a versão, revisar os registros legados com os responsáveis. Registros sem `createdBy` exigem regularização administrativa; a interface não permite que outra conta se aproprie deles.
+- Consulta pública dos estabelecimentos.
+- Cadastro por usuários autenticados.
+- Edição somente pelo responsável vinculado ao registro.
+- Preservação da autoria e da data de criação.
 
-Nenhum registro anterior, avaliação ou favorito é apagado automaticamente. O novo fluxo apenas deixa de consultar as coleções fora do escopo. Uma eventual migração ou exclusão de dados deve ser planejada separadamente.
+A proteção do banco publicado depende da implantação dessas regras no projeto Firebase correspondente.
+
+## Escopo
+
+Esta versão concentra-se na consulta pública e no gerenciamento das informações pelos responsáveis.
+
+Avaliações por estrelas, comentários, favoritos, gamificação e geração de rotas acessíveis não integram o escopo atual.
+
+## Contexto acadêmico
+
+Projeto desenvolvido no contexto do Trabalho de Conclusão de Curso de Análise e Desenvolvimento de Sistemas do Instituto Federal do Piauí — IFPI.
+
+A proposta possui caráter tecnológico e social, com foco na redução de barreiras informacionais e no apoio à autonomia das pessoas com deficiência.
+
+**Situação:** protótipo em desenvolvimento.
